@@ -1,121 +1,100 @@
-# Raspberry Pi Appliance — Overview
+# Getting Started — Imaging the Raspberry Pi
 
-## Purpose
-This project provides a **secure, reproducible, headless Raspberry Pi appliance** that runs an Air-Player (AirPlay receiver) reliably and safely for flight-sim setups and other small-scale audio streaming needs — with **no Linux experience or keyboard required**.
+## Supported hardware
+- **Primary target:** Raspberry Pi 5  
+- **Also supported:** Raspberry Pi 4 (4 GB or better recommended)  
 
-Most flight-sim enthusiasts are focused on Windows/Microsoft ecosystems and often lack Unix skills. That creates a security problem: inexperienced users deploy cheap Raspberry Pis and unintentionally create footholds for attackers. This project solves that by giving a simple, locked-down image + automated first-boot setup that implements sensible defaults and reduces attack surface.
-
----
-
-## Goals
-- **Security first.** Minimal, well-documented attack surface; defensive defaults so devices aren’t “lurk­ing places” for bad actors.
-- **Zero CLI requirement for users.** Imaging + one-time minimal setup; after that the appliance runs headless and self-manages.
-- **Reproducible and fast.** Small, performant image for a typical Pi 3/4/Zero2W class device.
-- **Open and auditable.** All scripts and configuration are open source so operators can inspect and modify.
-- **Designed for people who *don’t* want to learn Linux.** Simple steps and clear verification.
+This process prepares the micro-SD card with a minimal, secure base operating system for the Air Player Appliance.  
+The goal is not to create a general-purpose Pi but a **dedicated, fast, and hardened appliance**.  
 
 ---
 
-## Outcome (what success looks like)
-A user can:
-1. Write the provided image (or run the included setup script) to a micro-SD card.
-2. Boot the Pi, connect it to their network, and let the automated provisioning run.
-3. Have a headless, up-to-date Pi that:
-   - Runs an AirPlay receiver (Air Player) and advertises itself for streaming.
-   - Has SSH available only by key (password authentication disabled).
-   - Has the default account removed/disabled or replaced with a unique admin user.
-   - Runs a minimal firewall and basic intrusion mitigations (updates/unattended upgrades, fail2ban).
-   - Logs are forwarded / available for inspection (optional).
-4. Never needs a keyboard attached for routine operation.
+## Step 1 — Download and start Raspberry Pi Imager
+1. Download the official **Raspberry Pi Imager** from [https://www.raspberrypi.com/software](https://www.raspberrypi.com/software).  
+2. Insert the **micro-SD card** into your computer (directly or in an SD-card cradle).  
+3. Launch the Imager — you’ll see three primary buttons to configure:
+   1. **Choose Device**
+   2. **Choose OS**
+   3. **Choose Storage**
 
 ---
 
-## Quick Principles (design philosophy)
-- **Reduce exposure:** fewer services listening, only those required (AirPlay + mDNS + management).
-- **Secret hygiene:** no passwords in images; keys only for administration; rotate and revoke easily.
-- **Least privilege:** services run as non-root where possible.
-- **Automate safe defaults:** automated updates for security patches; safe ssh/firewall defaults.
-- **Transparent & extendable:** everything in the repo is a small, auditable script/config — not a black box.
+## Step 2 — Select hardware and operating system
+1. Click **Choose Device** and select your model (Raspberry Pi 5 or 4).  
+2. Click **Choose OS** and scroll to select  
+   **“Raspberry Pi OS (Lite) – 32-bit (Without Desktop)”**.  
+   - *Why Lite?* The desktop versions use Wayland rather than X-11, which is **incompatible with Air Player**.  
+   - *Why minimal?* The appliance must be fast, predictable, and free from unnecessary services.
+
+3. Click **Choose Storage** and select your SD card.
 
 ---
 
-## Target hardware & stack (recommended)
-- **Hardware:** Raspberry Pi 3 / 3B+ / 4 / Zero 2 W (4 recommended for best performance)  
-- **Storage:** 16–32 GB micro-SD (industrial / high endurance recommended)  
-- **Power:** Official Pi PSU or equivalent stable supply  
-- **OS base:** Raspberry Pi OS (lite) or a minimal Debian derivative built for Pi  
-- **Key packages (examples):** shairport-sync (or equivalent AirPlay receiver), avahi-daemon (mDNS), sshd, ufw, fail2ban, unattended-upgrades  
-- **Networking:** wired preferred (more secure and reliable); Wi-Fi supported if necessary
+## Step 3 — Edit custom settings
+Click **Edit Settings** before writing the image.  
+This opens the **OS Customisation** window with several tabs.  
+
+### ✳️ General tab
+| Setting | Action | Notes |
+|----------|---------|-------|
+| **Set hostname** | e.g. `instruments` | This identifies the appliance on your network. |
+| **Set username and password** | e.g. `airman` + strong password | Choose a strong password; this user becomes the local admin. |
+| **Configure wireless LAN** | **Untick** | Wireless adds latency and jitter. Use a **wired connection** through a **dedicated network switch** linking simulator and appliance for best responsiveness. |
+| **Set locale settings** | **Tick** and configure | Select your keyboard layout and time zone. Network time synchronisation will align to this zone automatically. |
 
 ---
 
-## Quick Start (user workflow)
-1. **Download** the latest release image from this repo (or clone and run the provided `build-image.sh`).
-2. **Write** the image to the SD card with Raspberry Pi Imager or balenaEtcher (GUI recommended for novices).  
-   *Advanced (power users):* `dd if=image.img of=/dev/sdX bs=4M conv=fsync` — be careful; `dd` will overwrite the target device.
-3. **Place** the SD card into the Pi and power it up on the same network as your controller device.
-4. **Find** the device on the network:
-   - Use your router admin or `nmap`/network scanner, or `hostname.local` via mDNS (e.g., `raspberrypi.local`) if your network supports it.
-5. **Provisioning** runs automatically on first boot:
-   - Creates an admin account (you’ll be prompted to register the admin SSH public key if you used the GUI provisioning tool).
-   - Performs OS updates.
-   - Installs and configures the AirPlay service and mDNS advertising.
-   - Applies firewall and SSH hardening.
-6. **Stream**: open your AirPlay-capable client and select the new device.
+### 🛡 Services tab
+This step is critical for security and automation.  
+
+- **Tick** ✅ `Enable SSH`  
+- Select **“Allow public key authentication only.”**
+
+This method:
+- Eliminates password attacks.
+- Works seamlessly with automation and management.
+- Reflects the standard used by security professionals.
+
+> If you haven’t yet created an SSH key pair, the wiki includes a section **[[Generating SSH Keys]]** with step-by-step instructions.  
+> Once your public key is provided here, secure access will “just work” every time.
 
 ---
 
-## First-boot & admin (what we automate)
-On first boot the device will:
-- Replace or disable the default `pi` user and create a unique admin user (or accept a provided SSH public key).
-- `apt update` + `apt upgrade` (security packages).
-- Install and configure:
-  - AirPlay receiver (runs under its own non-root user).
-  - Avahi for service discovery.
-  - `ufw` with minimal rules (SSH key only; necessary local services).
-  - `fail2ban` to mitigate brute force attempts.
-  - `unattended-upgrades` to auto-install security fixes.
-- Optionally register the device into a management/monitoring workflow (if enabled).
+## Step 4 — Write the image
+Click **Save** to close the settings window, then click **Write**.  
+Confirm the target card when prompted — this will **erase all data** on the card.  
+The Imager will write and verify the image.  
+
+When it completes, safely eject the SD card and insert it into your Raspberry Pi.
 
 ---
 
-## Security checklist (what the image enforces)
-- [x] SSH password authentication disabled; only key-based logins allowed.  
-- [x] Default user removed/locked.  
-- [x] Automatic security updates enabled.  
-- [x] Minimal services installed; unused services removed.  
-- [x] Local firewall policy (deny incoming unless explicit).  
-- [x] Fail2ban installed and active for SSH and any exposed services.  
-- [x] Logs retained locally and optionally forwarded (configurable).  
-- [x] Clear instructions for rotating / removing admin keys.  
-- [x] Clear instructions for rebuilding from source (no black-box images).
+## Step 5 — First boot
+1. Connect the Pi to the **dedicated network switch** shared with your simulator host.  
+2. Power on.  
+3. The appliance will perform its **first-boot provisioning**:
+   - Initial system updates.  
+   - Firewall and SSH configuration.  
+   - Air Player installation.  
+   - Hostname and user configuration per your custom settings.
+
+No keyboard, monitor, or Linux knowledge required — the provisioning scripts handle it all.
 
 ---
 
-## Example hardening commands (what the setup script does)
-> These are examples of what the provisioning script implements. They are safe to paste into docs for advanced readers but the end user will not need to run them manually.
+## Result
+You now have a **secure, minimal Raspberry Pi appliance** ready to act as an Air Player endpoint.  
+From here, continue with the next wiki page: **[[Configuring the Air Player Service]]**.
 
-```bash
-# Example: create admin user, add to sudoers
-sudo adduser --disabled-password --gecos "" rpiadmin
-sudo usermod -aG sudo rpiadmin
-# Lock default 'pi' user
-sudo passwd -l pi
+---
 
-# Example: enable unattended upgrades and update system
-sudo apt update && sudo apt upgrade -y
-sudo apt install -y unattended-upgrades fail2ban ufw avahi-daemon shairport-sync
+## Notes and rationale
+This imaging approach:
+- Guarantees a consistent base environment.  
+- Prevents Wayland/X-11 conflicts with Air Player.  
+- Reduces attack surface to the bare minimum.  
+- Simplifies onboarding for users without Linux experience.  
 
-# Example: minimal UFW rules
-sudo ufw default deny incoming
-sudo ufw default allow outgoing
-sudo ufw allow OpenSSH
-# enable UFW
-sudo ufw --force enable
+---
 
-# Example: sshd hardening (in /etc/ssh/sshd_config)
-# PermitRootLogin no
-# PasswordAuthentication no
-# ChallengeResponseAuthentication no
-# UsePAM yes
-# AllowUsers rpiadmin
+*This page is part of the [RPi-AirPlayer-Appliance](https://github.com/grahamjhorne/RPi-AirPlayer-Appliance/wiki) project — a professional-grade, open, and secure design for flight-simulation hardware.*
