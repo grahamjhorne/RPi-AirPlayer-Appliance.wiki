@@ -31,19 +31,25 @@ You’ll press each exactly once.
 ## Step 2 — Choose the right components
 
 ### 🔹 Device
-Select your hardware (Raspberry Pi 5 or 4).
+Select your hardware — **Raspberry Pi 5** (primary) or **Raspberry Pi 4**.
 
 ### 🔹 Operating System
-Select  
-**Raspberry Pi OS (Lite) – 32-bit (Without Desktop)**
+Click **Choose OS** → scroll down and select **Raspberry Pi OS (other)** → then choose  
+**“Raspberry Pi OS Lite (64-bit)”**
 
-That choice matters:
-- The desktop builds use **Wayland**, which breaks Air Player’s dependency on X-11.  
-- “Lite” avoids every unnecessary package, saving CPU cycles and boot time.  
-- Minimal OS = minimal attack surface = less to patch, less to fail.
+The description under that option reads:  
+> *A port of Debian Trixie with no desktop environment (compatible with Raspberry Pi 3/4/400/5)*
+
+That is the **only** version that meets this project’s design goals.
+
+Why this specific OS:
+- The full desktop builds use **Wayland**, which is incompatible with Air Player.  
+- “Lite (64-bit)” provides a clean, headless base with zero bloat and full compatibility with Pi 5 hardware.  
+- A smaller footprint means faster boot, fewer updates, and a smaller attack surface.
 
 ### 🔹 Storage
-Select your SD card — double-check the target before writing.
+Click **Choose Storage** and select your SD card.  
+Confirm you have the right device — imaging will erase it completely.
 
 ---
 
