@@ -84,23 +84,26 @@ When it reports success, eject the card safely and insert it into your Raspberry
 
 ---
 
-## Step 5 — First boot
-1. Connect the Pi to the **dedicated network switch** (no Wi-Fi).  
-2. Power it on.  
-3. The first-boot provisioning will automatically:
-   - Apply OS updates  
-   - Lock or remove the default `pi` user  
-   - Enforce SSH-key-only access  
-   - Install and configure Air Player and mDNS  
-   - Enable the firewall and fail2ban  
-   - Register logs for local or remote inspection  
+## Step 5 — First boot and network identity
 
-You’ll see nothing on screen — that’s the point.  
-It’s a headless appliance, not a workstation.
+When you power on the Pi for the first time, it will obtain a **dynamic IP address** from your network’s DHCP server.  
+That address is visible on whatever display you have connected during first boot.
+
+Write it down — you’ll need it to connect.
+
+Dynamic addresses are convenient for casual use but unpredictable and insecure for appliances.  
+An appliance needs a **fixed, known address** so it can be trusted by firewalls and referenced by other systems.
+
+So, the boot sequence is:
+
+1. DHCP assigns a temporary address.  
+2. You connect once using that address.  
+3. You then configure the **static, permanent IP** that the appliance will keep forever.
+
+Example:
+
+```bash
+ssh airman@192.168.5.131
 
 ---
 
-## Step 6 — Verification
-From your main system, SSH to the hostname you set earlier:  
-```bash
-ssh airman@instruments.local
