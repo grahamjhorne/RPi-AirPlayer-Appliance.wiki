@@ -21,6 +21,7 @@ Serious flight simulation isn't about entertainment—it's about **procedural tr
 - Learn new aircraft systems before stepping into the cockpit
 
 The goal is simple: when you're in the real aircraft, **your hands should know where to go without thinking**.
+
 <img width="1250" height="703" alt="Cessna-173-6-pack" src="https://github.com/user-attachments/assets/8d0ae395-3059-4796-a067-35e4fd3e8d72" />
 
 ### The Instrument Scan: Why Layout Matters
