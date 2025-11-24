@@ -50,6 +50,7 @@ Select your hardware — **Raspberry Pi 5** (primary) or **Raspberry Pi 4**.
 
 <img width="579" height="398" alt="RPi-Device" src="https://github.com/user-attachments/assets/0c488eb5-ebbe-47ac-bba4-dd24f6d7dbb5" />
 
+---
 ### Operating System
 Click **Choose OS** → scroll down and select **Raspberry Pi OS (other)** → then choose  
 **"Raspberry Pi OS Lite (64-bit)"**
@@ -66,6 +67,7 @@ This is the **only** version that meets this project's design goals.
 
 <img width="580" height="398" alt="RPi-OS" src="https://github.com/user-attachments/assets/37ce55b5-a2d2-4fbf-8ef5-dd4d23760112" />
 
+---
 ### Storage
 Click **Choose Storage** and select your SD card.  
 **Confirm you have the correct device**—imaging will erase it completely.
