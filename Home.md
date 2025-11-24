@@ -1,3 +1,71 @@
+# AirPlayer Appliance for Flight Simulation
+
+## Overview
+In a realistic flight simulator environment, the goal is not simply to *play* but to **replicate the experience of actual flight**—building muscle memory, cockpit familiarity, and procedural discipline.  
+
+To achieve that realism, a simulator setup typically includes physical flight controls such as a **yoke**, **rudder pedals**, and **throttle assemblies**, along with a dedicated **instrument panel** that mirrors the real aircraft layout.
+
+---
+
+## The Flight Instrument Layout
+In a real cockpit, the **primary flight instruments**—known as the *six-pack*—include:
+
+1. **Airspeed Indicator**  
+2. **Attitude Indicator**  
+3. **Altimeter**  
+4. **Turn Coordinator**  
+5. **Heading Indicator** or **HSI**  
+6. **Vertical Speed Indicator**
+
+Beyond these, the pilot also monitors **NAV/COM radios** and **engine instruments**, all of which occupy specific positions on the cockpit panel.
+
+---
+
+## The Challenge
+When running advanced simulators such as **X-Plane 12**, the main computer has limited capacity to drive multiple displays.  
+Rendering both the 3D flight environment and a full array of virtual instruments on separate screens can quickly overload even a high-performance PC.  
+
+To preserve both **performance** and **realism**, the *visual world* (external view) should be separated from the *instrument world* (cockpit panel).
+
+---
+
+## The Solution: Air Manager and AirPlayer
+**Air Manager** allows flight instruments to be rendered as independent, realistic gauges on separate screens.  
+
+**AirPlayer**, its companion runtime, runs on a small, external computer—such as a **Raspberry Pi**—and connects to the simulator over the network.  
+This allows instrument graphics to be generated and displayed **independently of the simulator’s main processing load**.
+
+---
+
+## The AirPlayer Appliance Concept
+The Raspberry Pi is configured as a **self-contained AirPlayer appliance**:
+
+- Connects to one or more dedicated instrument displays (e.g. two small monitors).  
+- On power-up, it **automatically boots into AirPlayer**, requiring no keyboard or manual setup.  
+- Presents the flight instruments exactly as they would appear in the aircraft cockpit.  
+- Frees the main simulator PC from the overhead of driving extra instrument screens.
+
+---
+
+## The Outcome
+This appliance transforms each instrument display into a **dedicated, purpose-built device**, much like the avionics in a real aircraft:
+
+- Simply power it on — instruments appear in their correct configuration every time.  
+- Enables full checklist operation and instrument scanning workflows using panels that visually and functionally match the real cockpit.  
+- Provides both **technical efficiency** and **training authenticity**.
+
+---
+
+## Summary
+The AirPlayer appliance serves as an **independent instrument-rendering system** for the flight simulator.  
+By offloading instrument display processing to a Raspberry Pi, it:
+
+- Enhances realism and cockpit immersion.  
+- Reduces CPU and GPU load on the main simulator PC.  
+- Creates a repeatable, reliable startup process with no manual configuration required.  
+
+In essence, the appliance bridges the gap between **home-built simulators** and **professional training environments**, delivering a more authentic and efficient flying experience.
+
 # Raspberry Pi Air Player Appliance
 
 ## Why this project exists
