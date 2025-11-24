@@ -78,6 +78,8 @@ Click **Choose Storage** and select your SD card.
 Before writing, click **Edit Settings**.  
 This is where you define identity, credentials, and access.
 
+<img width="528" height="167" alt="RPi-Edit" src="https://github.com/user-attachments/assets/9c6e8afb-041f-4c9c-83d4-97b15ad1fdcd" />
+
 ### General Tab
 | Setting | Action | Reason |
 |----------|---------|--------|
