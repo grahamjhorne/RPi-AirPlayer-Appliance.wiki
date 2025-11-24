@@ -89,6 +89,10 @@ This is where you define identity, credentials, and access.
 | **Configure wireless LAN** | **Uncheck** | Wireless adds latency and jitter. Wired Ethernet provides consistent performance. |
 | **Set locale settings** | **Check and configure** | Select your keyboard layout and timezone. The appliance syncs time automatically using this information. |
 
+<img width="549" height="673" alt="RPi-General" src="https://github.com/user-attachments/assets/e8958ca7-767a-4115-83ae-88e7638cc624" />
+
+---
+
 **Network Configuration:**  
 Connect both the Pi and your simulator PC to the same network switch for optimal latency. While a dedicated switch provides the best performance, any wired connection to your home network will work well.
 
