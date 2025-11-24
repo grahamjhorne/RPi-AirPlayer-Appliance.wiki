@@ -65,6 +65,8 @@ This is the **only** version that meets this project's design goals.
 - "Lite (64-bit)" provides a clean, headless base with zero bloat and full compatibility with Pi 5 hardware.  
 - A smaller footprint means faster boot, fewer updates, and a smaller attack surface.
 
+<img width="580" height="398" alt="RPi-OS" src="https://github.com/user-attachments/assets/37ce55b5-a2d2-4fbf-8ef5-dd4d23760112" />
+
 ### Storage
 Click **Choose Storage** and select your SD card.  
 **Confirm you have the correct device**—imaging will erase it completely.
