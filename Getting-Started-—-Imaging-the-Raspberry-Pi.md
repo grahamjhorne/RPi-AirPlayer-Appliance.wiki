@@ -41,6 +41,8 @@ When the Imager launches, you'll see three buttons:
 You'll configure each in sequence.
 
 ---
+<img width="674" height="482" alt="RPi-Imager" src="https://github.com/user-attachments/assets/ccdb9892-2c1a-4c60-a2e9-f9712fd13384" />
+
 
 ## Step 2 — Choose the Right Components
 
