@@ -41,8 +41,7 @@ When the Imager launches, you'll see three buttons:
 You'll configure each in sequence.
 
 ---
-<img width="674" height="482" alt="RPi-Imager" src="https://github.com/user-attachments/assets/ccdb9892-2c1a-4c60-a2e9-f9712fd13384" />
-
+<img width="674" height="485" alt="RPi-Imager" src="https://github.com/user-attachments/assets/b7522382-2542-41a8-bd09-e5d60243eb8f" />
 
 ## Step 2 — Choose the Right Components
 
@@ -75,7 +74,7 @@ Click **Choose Storage** and select your SD card.
 
 ## Step 3 — Edit Settings (Critical)
 
-Before writing, click **Edit Settings**.  
+Before writing, click **EDIT SETTINGS**.  
 This is where you define identity, credentials, and access.
 
 <img width="528" height="167" alt="RPi-Edit" src="https://github.com/user-attachments/assets/9c6e8afb-041f-4c9c-83d4-97b15ad1fdcd" />
