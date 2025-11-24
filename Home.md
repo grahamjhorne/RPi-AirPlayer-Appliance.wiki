@@ -2,7 +2,7 @@
 
 ## What This Is
 
-A **secure, headless Raspberry Pi appliance** that runs Air Manager's AirPlayer to display flight simulator instruments on dedicated screens—without loading down your main simulator PC.
+A **secure, headless Raspberry Pi appliance** that runs [Sim Innovations](https://www.siminnovations.com/) Air Manager and AirPlayer to display flight simulator instruments on dedicated screens—without loading down your main simulator PC.
 
 Image the SD card, boot, and it works. No keyboard required, no manual setup, no compromise on security.
 
@@ -123,10 +123,10 @@ This division mirrors real aircraft architecture and delivers measurably better 
 ### Hardware Setup
 1. Raspberry Pi 5 (or 4) running Raspberry Pi OS Lite (64-bit, no desktop)
 2. Connected via Ethernet to your network
-3. Drives one or more displays showing Air Manager instrument panels positioned to match your aircraft
+3. Drives one or more displays showing Sim Innovations Air Manager instrument panels positioned to match your aircraft
 
 ### Software Stack
-- **Air Manager/AirPlayer** renders realistic flight instruments
+- **[Air Manager/AirPlayer](https://siminnovations.com/wiki/index.php/Air_Player_5.x_Desktop_Installation)** renders realistic flight instruments
 - **mDNS (Avahi)** provides automatic network discovery
 - **SSH** with public-key authentication only (passwords disabled)
 - **UFW firewall** and **fail2ban** protect against common attacks
@@ -135,7 +135,7 @@ This division mirrors real aircraft architecture and delivers measurably better 
 ### First Boot Process
 The appliance provisions itself automatically:
 - Applies system hardening
-- Installs Air Manager dependencies and AirPlayer
+- Installs Sim Innovations Air Manager dependencies and AirPlayer
 - Configures networking and security services
 - Starts advertising on the network
 - Begins streaming instruments immediately
