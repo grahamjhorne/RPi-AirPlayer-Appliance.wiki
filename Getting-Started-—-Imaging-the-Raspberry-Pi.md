@@ -49,6 +49,8 @@ You'll configure each in sequence.
 ### Device
 Select your hardware — **Raspberry Pi 5** (primary) or **Raspberry Pi 4**.
 
+<img width="579" height="398" alt="RPi-Device" src="https://github.com/user-attachments/assets/0c488eb5-ebbe-47ac-bba4-dd24f6d7dbb5" />
+
 ### Operating System
 Click **Choose OS** → scroll down and select **Raspberry Pi OS (other)** → then choose  
 **"Raspberry Pi OS Lite (64-bit)"**
