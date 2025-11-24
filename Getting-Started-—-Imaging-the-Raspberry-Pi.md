@@ -91,7 +91,7 @@ This is where you define identity, credentials, and access.
 
 <img width="549" height="673" alt="RPi-General" src="https://github.com/user-attachments/assets/e8958ca7-767a-4115-83ae-88e7638cc624" />
 
----
+
 
 **Network Configuration:**  
 Connect both the Pi and your simulator PC to the same network switch for optimal latency. While a dedicated switch provides the best performance, any wired connection to your home network will work well.
@@ -104,6 +104,10 @@ This configuration is critical for security. Public-key authentication prevents 
 
 **Paste your public SSH key** into the provided field.  
 If you don't yet have an SSH key pair, see [[Generating SSH Keys]]—it's a one-time setup that provides secure, password-free access to all your systems.
+
+<img width="546" height="668" alt="RPi-Services" src="https://github.com/user-attachments/assets/d9d7e4cf-029e-4d75-b05b-9e8b49671cf6" />
+
+---
 
 ### Options Tab
 - **Enable telemetry**: Your choice. This sends anonymous usage statistics to the Raspberry Pi Foundation.
