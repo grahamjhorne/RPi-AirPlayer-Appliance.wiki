@@ -1,3 +1,3 @@
 TBC
 
-[Setup Properties File](dev/setup.properties)
+[Setup Properties File]
