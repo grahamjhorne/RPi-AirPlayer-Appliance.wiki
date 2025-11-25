@@ -2,9 +2,9 @@
 
 ## What This Is
 
-A **secure, headless Raspberry Pi appliance** that runs [Sim Innovations](https://www.siminnovations.com/) Air Manager and AirPlayer to display flight simulator instruments on dedicated screens—without loading down your main simulator PC.
+A **secure, headless [Sim Innovations](https://www.siminnovations.com/) Air Manager and AirPlayer appliance running on Raspberry Pi** that runs  to display flight simulator instruments on dedicated screens—without loading down your main simulator PC.
 
-Image the SD card, boot, and it works. No keyboard required, no manual setup, no compromise on security.
+Image the SD card, boot, run the build process and it works. No keyboard required, no manual setup, no compromise on security.
 
 ---
 
@@ -12,7 +12,7 @@ Image the SD card, boot, and it works. No keyboard required, no manual setup, no
 
 ### Beyond Gaming: Building Real Skills
 
-Serious flight simulation isn't about entertainment—it's about **procedural training, muscle memory, and instrument proficiency**. Professional and student pilots use simulators to:
+Serious flight simulation isn't about entertainment as it's more about **procedural training, muscle memory, and instrument proficiency**. Professional and student pilots use simulators to:
 
 - Practice emergency procedures without risk
 - Build instrument scan patterns that become automatic
@@ -43,7 +43,7 @@ A single screen showing everything at once creates a fundamental problem: **noth
 
 In a real cockpit:
 - The **primary flight instruments** are directly in front of you at eye level
-- **Radio and navigation equipment** is typically to your right or in a center stack
+- **Radio and navigation equipment** is typically to your right or in a centre stack
 - **Engine instruments** occupy a separate cluster
 - **Each gauge has a specific physical location** relative to your body and controls
 
@@ -56,11 +56,11 @@ When you practice on a single screen, you're not building the correct muscle mem
 - **Engine/systems screen**: Oil pressure, fuel flow, electrical systems where you'd find them in the real plane
 - **Main simulator display**: The outside world—runway, weather, terrain—just as you'd see through the windscreen
 
-Now your scan pattern matches reality. Glance down-left for airspeed, center for attitude, down-right for altimeter—**exactly as you would in the aircraft**. Your brain builds the correct spatial map. Your hands reach for controls in the right locations. The training transfers directly to real flight.
+Now your scan pattern matches reality. Glance down-left for airspeed, centre for attitude, down-right for altimeter—**exactly as you would in the aircraft**. Your brain builds the correct spatial map. Your hands reach for controls in the right locations. The training transfers directly to real flight.
 
 ### The Professional Training Standard
 
-Walk into any professional flight training center and you'll see the same principle: **instruments are separate physical systems**. A Boeing 737 simulator doesn't render the EICAS display on the same screen as the outside world—it's a dedicated panel in the correct location.
+Walk into any professional flight training centre and you'll see the same principle: **instruments are separate physical systems**. A Boeing 737 simulator doesn't render the EICAS display on the same screen as the outside world—it's a dedicated panel in the correct location.
 
 This appliance brings that same standard to home simulators. It's not luxury; it's **effective training methodology**.
 
@@ -85,7 +85,7 @@ When you ask the **same computer** to simultaneously drive multiple instrument d
 
 Real aircraft don't work this way. The glass displays and steam gauges aren't rendered by the same computer that manages flight controls—they're independent systems. Your simulator should mirror this architecture.
 
-**Additionally**, most flight sim enthusiasts work primarily in Windows and may not have deep Linux experience. This creates a security gap: misconfigured Raspberry Pis are common entry points for attackers. A properly hardened appliance solves both problems at once.
+**Additionally**, most flight sim enthusiasts work primarily in Windows and may not have deep Linux experience. This creates a security gap: mis-configured Raspberry Pis are common entry points for attackers. A properly hardened appliance solves both problems at once.
 
 ---
 
@@ -95,9 +95,9 @@ This project provides a **professionally configured Raspberry Pi 5 (or 4)** that
 
 - **Offloads instrument rendering** to a dedicated device over your network
 - **Displays instruments in their correct physical positions** across multiple screens
-- **Boots automatically** into AirPlayer with no manual intervention
+- **Boots automatically** into Air Player with no manual intervention
 - **Runs securely** with hardened defaults, key-only SSH, firewall, and automatic security updates
-- **Minimizes SD card wear** through volatile logging and optimized file access
+- **Minimises SD card wear** through volatile logging and optimised file access
 - **Requires zero Linux knowledge** to deploy—just image and boot
 
 You get the realism of a physical instrument panel without compromising your simulator's performance or your network's security.
@@ -114,7 +114,7 @@ You get the realism of a physical instrument panel without compromising your sim
 - Scenery loading and rendering
 - Audio and weather engine
 
-**The AirPlayer appliance** handles:
+**The Air Player appliance** handles:
 - All instrument panel graphics
 - Gauge animations and updates
 - Display output to dedicated screens
@@ -128,7 +128,7 @@ This division mirrors real aircraft architecture and delivers measurably better 
 3. Drives one or more displays showing Sim Innovations Air Manager instrument panels positioned to match your aircraft
 
 ### Software Stack
-- **[Air Manager/AirPlayer](https://siminnovations.com/wiki/index.php/Air_Player_5.x_Desktop_Installation)** renders realistic flight instruments
+- **[Air Manager/Air Player](https://siminnovations.com/wiki/index.php/Air_Player_5.x_Desktop_Installation)** renders realistic flight instruments
 - **mDNS (Avahi)** provides automatic network discovery
 - **SSH** with public-key authentication only (passwords disabled)
 - **UFW firewall** and **fail2ban** protect against common attacks
@@ -137,7 +137,7 @@ This division mirrors real aircraft architecture and delivers measurably better 
 ### First Boot Process
 The appliance provisions itself automatically:
 - Applies system hardening
-- Installs Sim Innovations Air Manager dependencies and AirPlayer
+- Installs Sim Innovations Air Manager dependencies and Air Player
 - Configures networking and security services
 - Starts advertising on the network
 - Begins streaming instruments immediately
@@ -185,7 +185,7 @@ Power on, and your instruments are ready—every single time.
 
 ### Prerequisites
 - Raspberry Pi 5 (recommended) or Pi 4
-- High-quality microSD card (32GB+ recommended)
+- High-quality micro-SD card (32GB+ recommended)
 - Ethernet connection to your network
 - SSH key pair for secure access
 - One or more displays for instrument panels
@@ -213,7 +213,7 @@ Home lab devices—including Raspberry Pis—have become common targets for atta
 
 ### Open and Transparent
 
-Every configuration choice is documented, scriptable, and auditable. No corporate telemetry, no opaque binaries, no hidden behavior. The code is open-source, the decisions are explained, and the system serves your needs—not a vendor's interests.
+Every configuration choice is documented, scriptable, and auditable. No corporate telemetry, no opaque binaries, no hidden behaviour. The code is open-source, the decisions are explained, and the system serves your needs—not a vendor's interests.
 
 ---
 
