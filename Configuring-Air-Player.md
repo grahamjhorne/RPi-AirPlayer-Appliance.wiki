@@ -1,3 +1,3 @@
 TBC
 
-[Setup Properties File](Properties)
+[Setup Properties File](Setup-Properties)
