@@ -4,7 +4,7 @@
 Before this appliance can run, it needs a clean, hardened operating system on a micro-SD card.  
 The goal is not to "set up a Raspberry Pi." The goal is to **create a secure, minimal foundation** that the appliance can trust.
 
-This process uses the official Raspberry Pi Imager—not because it's clever, but because it's consistent.  
+This process uses the official Raspberry Pi Imager to produce boot images consistently.  
 Follow these steps carefully, and you'll have a reliable foundation for your instrument appliance.
 
 ---
@@ -14,7 +14,7 @@ Follow these steps carefully, and you'll have a reliable foundation for your ins
 Before you begin, ensure you have:
 
 - **Raspberry Pi 5** (recommended) or **Raspberry Pi 4** (4GB+ RAM recommended)
-- **High-quality microSD card**: 32GB minimum, Class 10 or UHS-I speed rating
+- **High-quality micro-SD card**: 32GB minimum, Class 10 or UHS-I speed rating
   - Use reputable brands (SanDisk, Samsung, Kingston)—cheap cards fail frequently and cause mysterious issues
 - **SD card reader** for your computer
 - **Wired Ethernet connection** between your Pi and network
@@ -70,7 +70,7 @@ This is the **only** version that meets this project's design goals.
 ---
 ### Storage
 Click **Choose Storage** and select your SD card.  
-**Confirm you have the correct device**—imaging will erase it completely.
+**Confirm you have the correct device** as imaging will erase it completely.
 
 ---
 
