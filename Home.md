@@ -1,4 +1,4 @@
-# Raspberry Pi AirPlayer Appliance
+# Air Player RPi Appliance For Flight Simulators
 
 ## What This Is
 
