@@ -8,7 +8,8 @@ This page covers the final steps to configure your Air Player appliance: packagi
 - ✅ SD card imaged and Pi has booted – [[Getting Started – Imaging the Raspberry Pi]]
 - ✅ SSH keys generated and working – [[Generating SSH Keys]]
 - ✅ Configuration file edited – [[Setup Properties]]
-- ✅ Air Player 5.x zip file obtained from [Sim Innovations](https://www.siminnovations.com/)
+- ✅ Air Player Linux ARM-64 zip file obtained from [Sim Innovations](https://www.siminnovations.com/) (e.g., `Air Player 5.0 Linux ARM-64.zip`, `Air Player 5.1 Linux ARM-64.zip`)
+  - Note: Replace `5.x` with your actual version (e.g., `5.0`, `5.1`, `5.2`)
 
 ---
 
@@ -20,7 +21,7 @@ Create a zip file containing the three required files:
 # On your computer
 cd /path/to/your/files
 
-# Create installation package
+# Create installation package (replace 5.x with your actual version: 5.0, 5.1, etc.)
 zip airplayer-setup.zip setup.sh setup.properties "Air Player 5.x Linux ARM-64.zip"
 
 # Verify contents
@@ -33,7 +34,10 @@ You should see all three files:
 ---------  ---------- -----
     31744  2024-11-23 setup.sh
      1638  2024-11-23 setup.properties
- 12345678  2024-11-23 Air Player 5.x Linux ARM-64.zip
+ 12345678  2024-11-23 Air Player 5.1 Linux ARM-64.zip
+```
+
+*Note: Your zip filename will match the specific version you downloaded (5.0, 5.1, 5.2, etc.)*
 ```
 
 ---
