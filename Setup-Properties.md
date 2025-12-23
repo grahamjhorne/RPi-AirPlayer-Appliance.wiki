@@ -787,19 +787,33 @@ AIRPLAYER_INSTALL_DIR=/opt/AirPlayer
 
 **Purpose:** Filename of the Air Player installation package.
 
-**Default:** `Air Player 5.0 Linux ARM-64.zip`
+**Default:** `Air Player 5.x Linux ARM-64.zip` *(replace 5.x with your actual version)*
 
 **Valid Values:** Exact filename of your Air Player zip
 
 **Usage:**
 ```properties
-AIRPLAYER_ZIP_NAME=Air Player 5.0 Linux ARM-64.zip
+# Use your actual version number (5.0, 5.1, 5.2, etc.)
+AIRPLAYER_ZIP_NAME=Air Player 5.1 Linux ARM-64.zip
 ```
 
 **Important:**
 - Must match EXACTLY (including spaces and case)
+- Replace `5.x` with your actual version: `5.0`, `5.1`, `5.2`, etc.
 - Must be in the same directory as setup.sh
 - Get from Sim Innovations website
+
+**Examples:**
+```properties
+# Air Player version 5.0
+AIRPLAYER_ZIP_NAME=Air Player 5.0 Linux ARM-64.zip
+
+# Air Player version 5.1
+AIRPLAYER_ZIP_NAME=Air Player 5.1 Linux ARM-64.zip
+
+# Air Player version 5.2 (when released)
+AIRPLAYER_ZIP_NAME=Air Player 5.2 Linux ARM-64.zip
+```
 
 **Version 1.1 - Upgrades:**
 Air Player can now be upgraded without reimaging:
