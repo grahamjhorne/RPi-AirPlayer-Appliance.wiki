@@ -1,7 +1,3 @@
-TBA# install.properties Configuration Reference
-
-Complete reference for all configuration properties in the Air Player Appliance Builder.
-
 **Version:** 1.1 - Idempotent Configuration Management  
 **Applies To:** Air Player Appliance Builder for Raspberry Pi 5
 
