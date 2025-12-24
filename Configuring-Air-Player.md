@@ -8,8 +8,10 @@ This page covers the final steps to configure your Air Player appliance: packagi
 - ✅ SD card imaged and Pi has booted – [[Getting Started – Imaging the Raspberry Pi]]
 - ✅ SSH keys generated and working – [[Generating SSH Keys]]
 - ✅ Configuration file edited – [[Setup Properties]]
-- ✅ Air Player Linux ARM-64 zip file obtained from [Sim Innovations](https://www.siminnovations.com/) (e.g., `Air Player 5.0 Linux ARM-64.zip`, `Air Player 5.1 Linux ARM-64.zip`)
-  - Note: Replace `5.x` with your actual version (e.g., `5.0`, `5.1`, `5.2`)
+- ✅ Air Player Linux ARM-64 zip file obtained from [Sim Innovations](https://www.siminnovations.com/)
+  - **Important:** Rename the downloaded file to `AirPlayer.zip` (regardless of original name)
+  - Example: `Air Player 5.1 Home use.zip` → `AirPlayer.zip`
+  - This allows seamless updates regardless of version
 
 ---
 
@@ -60,14 +62,27 @@ ls -l
 
 ## Step 2 – Package Your Files
 
-Create a zip file containing the three required files:
+**Important:** First, rename your Air Player zip file to `AirPlayer.zip`
+
+```bash
+# On your computer - rename the Air Player file
+# Example: if you downloaded "Air Player 5.1 Home use.zip"
+mv "Air Player 5.1 Home use.zip" AirPlayer.zip
+
+# Or if you downloaded "Air Player 5.0 Linux ARM-64.zip"
+mv "Air Player 5.0 Linux ARM-64.zip" AirPlayer.zip
+```
+
+**Why rename?** The setup script always looks for `AirPlayer.zip`. This allows you to upgrade Air Player versions without editing setup.properties.
+
+Now create a zip file containing the three required files:
 
 ```bash
 # On your computer
 cd /path/to/your/files
 
-# Create installation package (replace 5.x with your actual version: 5.0, 5.1, etc.)
-zip airplayer-setup.zip setup.sh setup.properties "Air Player 5.x Linux ARM-64.zip"
+# Create installation package
+zip airplayer-setup.zip setup.sh setup.properties AirPlayer.zip
 
 # Verify contents
 unzip -l airplayer-setup.zip
@@ -79,10 +94,10 @@ You should see all three files:
 ---------  ---------- -----
     31744  2024-11-23 setup.sh
      1638  2024-11-23 setup.properties
- 12345678  2024-11-23 Air Player 5.1 Linux ARM-64.zip
+ 12345678  2024-11-23 AirPlayer.zip
 ```
 
-*Note: Your zip filename will match the specific version you downloaded (5.0, 5.1, 5.2, etc.)*
+*Note: Your AirPlayer.zip file size will vary by version*
 ```
 
 ---
@@ -270,6 +285,30 @@ sudo reboot
 - Configuration history
 
 **Update time:** <1 minute + reboot if needed
+
+### Upgrading Air Player
+
+To upgrade Air Player to a new version **without reimaging:**
+
+```bash
+# On your computer - download new version from Sim Innovations
+# Rename it to AirPlayer.zip (overwriting old version)
+mv "Air Player 5.2 Home use.zip" AirPlayer.zip
+
+# Copy to your appliance (replaces old version)
+scp AirPlayer.zip airman@192.168.5.198:.
+
+# SSH to appliance
+ssh airman@192.168.5.198
+
+# Run setup to extract new version
+./setup.sh
+
+# Reboot to load new Air Player
+sudo reboot
+```
+
+**Result:** Air Player upgraded, license preserved, configuration unchanged
 
 See [[Setup Properties]] for complete configuration reference.
 
