@@ -1,3 +1,7 @@
+# setup.properties Configuration Reference
+
+Complete reference for all configuration properties in the Air Player Appliance Builder.
+
 **Version:** 1.1 - Idempotent Configuration Management  
 **Applies To:** Air Player Appliance Builder for Raspberry Pi 5
 
@@ -787,48 +791,46 @@ AIRPLAYER_INSTALL_DIR=/opt/AirPlayer
 
 **Purpose:** Filename of the Air Player installation package.
 
-**Default:** `Air Player 5.x Linux ARM-64.zip` *(replace 5.x with your actual version)*
+**Default:** `AirPlayer.zip`
 
-**Valid Values:** Exact filename of your Air Player zip
+**Valid Values:** Must be exactly `AirPlayer.zip` (case-sensitive)
 
 **Usage:**
 ```properties
-# Use your actual version number (5.0, 5.1, 5.2, etc.)
-AIRPLAYER_ZIP_NAME=Air Player 5.1 Linux ARM-64.zip
+AIRPLAYER_ZIP_NAME=AirPlayer.zip
 ```
 
-**Important:**
-- Must match EXACTLY (including spaces and case)
-- Replace `5.x` with your actual version: `5.0`, `5.1`, `5.2`, etc.
-- Must be in the same directory as setup.sh
-- Get from Sim Innovations website
+**Important Renaming Requirement:**
 
-**Examples:**
-```properties
-# Air Player version 5.0
-AIRPLAYER_ZIP_NAME=Air Player 5.0 Linux ARM-64.zip
+Air Player downloads from Sim Innovations have version-specific names like:
+- `Air Player 5.0 Linux ARM-64.zip`
+- `Air Player 5.1 Home use.zip`
+- `Air Player 5.2 Pro.zip`
 
-# Air Player version 5.1
-AIRPLAYER_ZIP_NAME=Air Player 5.1 Linux ARM-64.zip
+**You must rename the downloaded file to `AirPlayer.zip`** before using it:
 
-# Air Player version 5.2 (when released)
-AIRPLAYER_ZIP_NAME=Air Player 5.2 Linux ARM-64.zip
-```
-
-**Version 1.1 - Upgrades:**
-Air Player can now be upgraded without reimaging:
 ```bash
-# Replace zip with new version
-cp ~/AirPlayer-5.1.zip ~/AirPlayer.zip
+# Example: After downloading Air Player 5.1
+mv "Air Player 5.1 Home use.zip" AirPlayer.zip
 
-# Update properties if filename changed
-nano setup.properties  # Update AIRPLAYER_ZIP_NAME
+# Example: After downloading Air Player 5.0
+mv "Air Player 5.0 Linux ARM-64.zip" AirPlayer.zip
+```
 
-# Run setup to extract new version
-./setup.sh
+**Why this matters:**
+- ✅ Setup script always looks for `AirPlayer.zip`
+- ✅ No need to edit setup.properties when upgrading versions
+- ✅ Seamless updates regardless of Air Player version
+- ✅ Consistent filename across all deployments
 
-# Restart X or reboot
-sudo reboot
+**Don't change this property** - Always keep it as `AirPlayer.zip`
+
+**Upgrading Air Player:**
+```bash
+# Download new version from Sim Innovations
+# Rename to AirPlayer.zip (replaces old version)
+# Copy to Pi and run setup.sh
+# Air Player upgrades automatically
 ```
 
 **Note on Air Player Execution:**
@@ -836,6 +838,33 @@ sudo reboot
 - It automatically detects all monitors configured via xrandr
 - No need for `--display` parameters or display numbers
 - X11/xorg handles multi-monitor setup, Air Player discovers them
+
+**Upgrading Air Player (Version 1.1):**
+
+Air Player can now be upgraded without reimaging:
+
+**Step 1:** Download new version from Sim Innovations
+
+**Step 2:** Rename to `AirPlayer.zip`:
+```bash
+# On your computer
+mv "Air Player 5.2 Pro.zip" AirPlayer.zip
+```
+
+**Step 3:** Copy to Pi and run setup:
+```bash
+# Copy to Pi (replaces old version)
+scp AirPlayer.zip airman@192.168.5.198:.
+
+# SSH and run setup
+ssh airman@192.168.5.198
+./setup.sh
+
+# Reboot
+sudo reboot
+```
+
+**Result:** Air Player upgraded, license preserved, no reimaging required
 
 ---
 
