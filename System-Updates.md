@@ -115,9 +115,9 @@ The script will show you:
 [1/5] Validating repository configuration...
 Configured repositories:
 
-deb http://deb.debian.org/debian bookworm main contrib non-free
-deb http://deb.debian.org/debian bookworm-security main contrib non-free
-deb http://archive.raspberrypi.com/debian/ bookworm main
+deb http://deb.debian.org/debian trixie main contrib non-free
+deb http://deb.debian.org/debian trixie-security main contrib non-free
+deb http://archive.raspberrypi.com/debian/ trixie main
 
 Do repositories look correct? (yes/no):
 ```
@@ -133,12 +133,12 @@ The script shows what will be updated:
   → 15 package(s) can be upgraded
 
 Available updates:
-firmware-brcm80211/bookworm 20230625-1 all [upgradable from: 20230210-1]
-raspberrypi-kernel/bookworm 1.20231123-1 arm64 [upgradable from: 1.20231020-1]
+firmware-brcm80211/trixie 20230625-1 all [upgradable from: 20230210-1]
+raspberrypi-kernel/trixie 1.20231123-1 arm64 [upgradable from: 1.20231020-1]
 ...
 
 Security updates:
-libssl3/bookworm-security 3.0.11-1 arm64 [upgradable from: 3.0.10-1]
+libssl3/trixie-security 3.0.11-1 arm64 [upgradable from: 3.0.10-1]
 
 Review the updates above. Continue? (yes/no):
 ```
@@ -287,7 +287,7 @@ While `update.sh` handles system packages, Air Player itself is upgraded differe
 
 ### When to Upgrade Air Player
 
-- New version released by Sim Innovations
+- New version released by [Sim Innovations](https://www.siminnovations.com/)
 - Bug fixes for display issues
 - New features you want to use
 - Compatibility with new Air Manager version
@@ -363,9 +363,9 @@ The update script validates repositories before downloading updates to ensure:
 
 The script expects these repositories:
 ```
-deb http://deb.debian.org/debian bookworm main
-deb http://deb.debian.org/debian-security bookworm-security main
-deb http://archive.raspberrypi.com/debian/ bookworm main
+deb http://deb.debian.org/debian trixie main
+deb http://deb.debian.org/debian-security trixie-security main
+deb http://archive.raspberrypi.com/debian/ trixie main
 ```
 
 If repositories don't look right, the script lets you cancel before proceeding.
@@ -414,9 +414,9 @@ If repositories are misconfigured, you may need to restore them:
 sudo nano /etc/apt/sources.list
 
 # Add official repositories:
-deb http://deb.debian.org/debian bookworm main contrib non-free
-deb http://deb.debian.org/debian-security bookworm-security main contrib non-free  
-deb http://archive.raspberrypi.com/debian/ bookworm main
+deb http://deb.debian.org/debian trixie main contrib non-free
+deb http://deb.debian.org/debian-security trixie-security main contrib non-free  
+deb http://archive.raspberrypi.com/debian/ trixie main
 ```
 
 ---
@@ -520,8 +520,8 @@ The update script separates security updates:
 
 ```
 Security updates:
-libssl3/bookworm-security 3.0.11-1 arm64
-openssh-server/bookworm-security 1:9.2p1-2+deb12u2 arm64
+libssl3/trixie-security 3.0.11-1 arm64
+openssh-server/trixie-security 1:9.2p1-2+deb12u2 arm64
 ```
 
 These should be installed promptly as they fix vulnerabilities.
@@ -570,4 +570,4 @@ After updating your system:
 
 ---
 
-*Part of the [RPi-AirPlayer Appliance](https://github.com/grahamjhorne/RPi-AirPlayer-Appliance/wiki) project – secure, minimal, and open by design.*
+*Part of the [[RPi-AirPlayer Appliance](https://github.com/grahamjhorne/RPi-AirPlayer-Appliance/wiki)](https://github.com/grahamjhorne/RPi-AirPlayer-Appliance/wiki) project – secure, minimal, and open by design.*
