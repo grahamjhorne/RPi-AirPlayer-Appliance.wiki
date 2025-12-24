@@ -2,7 +2,7 @@
 
 ## What This Is
 
-A **secure, headless [Sim Innovations](https://www.siminnovations.com/) Air Manager and AirPlayer appliance running on Raspberry Pi** that runs  to display flight simulator instruments on dedicated screens—without loading down your main simulator PC.
+A **secure, headless [[Sim Innovations](https://www.siminnovations.com/)](https://www.siminnovations.com/) Air Manager and AirPlayer appliance running on Raspberry Pi** that runs  to display flight simulator instruments on dedicated screens—without loading down your main simulator PC.
 
 Image the SD card, boot, run the build process and it works. No keyboard required, no manual setup, no compromise on security.
 
@@ -128,21 +128,22 @@ This division mirrors real aircraft architecture and delivers measurably better 
 3. Drives one or more displays showing Sim Innovations Air Manager instrument panels positioned to match your aircraft
 
 ### Software Stack
-- **[Air Manager/Air Player](https://siminnovations.com/wiki/index.php/Air_Player_5.x_Desktop_Installation)** renders realistic flight instruments
-- **mDNS (Avahi)** provides automatic network discovery
+- **[[Air Manager/Air Player](https://siminnovations.com/wiki/index.php/Air_Player_5.x_Desktop_Installation)](https://siminnovations.com/wiki/index.php/Air_Player_5.x_Desktop_Installation)** renders realistic flight instruments
 - **SSH** with public-key authentication only (passwords disabled)
 - **UFW firewall** and **fail2ban** protect against common attacks
-- **Unattended upgrades** keep security patches current
+- **Manual system updates** via update.sh script (you control when updates happen)
+- **Idempotent configuration** allows updates without reimaging
 
 ### First Boot Process
-The appliance provisions itself automatically:
-- Applies system hardening
+The appliance provisions itself automatically on first boot. Then, configuration updates can be applied without reimaging:
+- Applies system hardening (SSH, firewall, fail2ban)
 - Installs Sim Innovations Air Manager dependencies and Air Player
-- Configures networking and security services
-- Starts advertising on the network
-- Begins streaming instruments immediately
+- Configures networking and display layout
+- Sets up security services
+- **Version 1.1:** Configuration changes apply via setup script rerun (no reimaging required)
+- **Upgrade capability:** Air Player versions can be upgraded while preserving license
 
-Power on, and your instruments are ready—every single time.
+Power on, and your instruments are ready—every single time. Modify configuration, rerun setup, and changes apply in under a minute.
 
 ---
 
@@ -162,10 +163,20 @@ Power on, and your instruments are ready—every single time.
 
 ### Security
 - SSH access via public keys only—no password authentication
-- Default user removed during provisioning
-- Automatic security updates enabled
+- SSH hardening with session limits, timeouts, and rate limiting
+- fail2ban automatically blocks brute force attempts
 - Minimal attack surface (only essential services running)
-- Firewall and intrusion detection active by default
+- Firewall configured with default-deny incoming
+- Manual system updates (you control timing, no surprises during flight sessions)
+
+### Maintainability (Version 1.1)
+- **Configuration updates without reimaging** – edit properties and rerun setup
+- **Air Player upgrades** – update to new versions while preserving license
+- **Idempotent setup script** – safe to run multiple times, applies only needed changes
+- **State tracking** – system remembers configuration and preserves it across updates
+- **Automatic backups** – configuration files backed up before modifications
+- **Force rebuild option** – `--force` flag available when complete rebuild needed
+- **Manual system updates** – update.sh script with repository validation and logging
 
 ### Reliability
 - Volatile logging and disabled file timestamps extend SD card lifespan
@@ -175,7 +186,9 @@ Power on, and your instruments are ready—every single time.
 
 ### Simplicity
 - Zero Linux administration required
-- No manual configuration after imaging
+- Configuration updates via simple property file edits
+- Air Player upgrades without complex procedures
+- System updates when you choose via single command
 - Works exactly the same way every time
 - Professional-grade results without professional-grade knowledge
 
@@ -194,10 +207,12 @@ Power on, and your instruments are ready—every single time.
 
 1. **[[Getting Started — Imaging the Raspberry Pi]]** — Create your appliance image using Raspberry Pi Imager
 2. **[[Generating SSH Keys]]** — Set up secure, password-free authentication
-3. **[[Configuring Air Player]]** — Fine-tune performance and connect to your simulator
-4. **[[Designing Your Panel Layout]]** — Match your instrument arrangement to your target aircraft
+3. **[[Configuring Air Player]]** — Package files, run setup, and configure your appliance
+4. **[[Setup Properties]]** — Complete reference for all configuration options
+5. **[[System Updates]]** — Keep your appliance current with manual updates
+6. **[[Designing Your Panel Layout]]** — Match your instrument arrangement to your target aircraft
 
-That's it. Image, boot, fly.
+That's it. Image, boot, configure—then modify anytime without reimaging.
 
 ---
 
@@ -230,4 +245,4 @@ That's what effective simulation training should deliver.
 
 ---
 
-*Part of the [RPi-AirPlayer Appliance](https://github.com/grahamjhorne/RPi-AirPlayer-Appliance/wiki) project — secure, minimal, and open by design.*
+*Part of the [[RPi-AirPlayer Appliance](https://github.com/grahamjhorne/RPi-AirPlayer-Appliance/wiki)](https://github.com/grahamjhorne/RPi-AirPlayer-Appliance/wiki) project — secure, minimal, and open by design.*
