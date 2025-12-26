@@ -137,12 +137,7 @@ chmod +x setup.sh
 
 ### For Remote Installation (Recommended)
 
-Use `screen` or `tmux` to ensure the installation completes even if SSH disconnects:
-
 ```bash
-# Start a persistent session
-screen -S airplayer
-
 # Run the setup script
 ./setup.sh
 
