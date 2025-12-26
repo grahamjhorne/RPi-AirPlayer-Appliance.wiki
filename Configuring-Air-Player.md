@@ -98,9 +98,6 @@ You should see all three files:
 ```
 
 *Note: Your AirPlayer.zip file size will vary by version*
-```
-
----
 
 ## Step 3 – Copy Files to Raspberry Pi
 
