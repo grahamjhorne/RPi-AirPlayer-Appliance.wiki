@@ -146,11 +146,6 @@ screen -S airplayer
 # Run the setup script
 ./setup.sh
 
-# If disconnected, reconnect and reattach:
-# ssh airman@<IP>
-# screen -r airplayer
-```
-
 ### For Console Installation (Most Reliable)
 
 If you have a keyboard and monitor connected directly to the Pi, simply run:
