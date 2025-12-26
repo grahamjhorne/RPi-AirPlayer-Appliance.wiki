@@ -140,6 +140,7 @@ chmod +x setup.sh
 ```bash
 # Run the setup script
 ./setup.sh
+```
 
 ### For Console Installation (Most Reliable)
 
