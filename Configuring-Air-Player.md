@@ -104,11 +104,11 @@ You should see all three files:
 Transfer the package to your Pi using SCP:
 
 ```bash
-# For fresh installation, use the DHCP IP shown during first boot
-scp airplayer-setup.zip airman@192.168.1.150:.
+# For fresh installation, use the "My IP address" shown on the login screen after first boot
+scp airplayer-setup.zip airman@xx.xx.xx.xx:.
 
 # For configuration updates, use your configured static IP
-scp airplayer-setup.zip airman@192.168.5.198:.
+scp airplayer-setup.zip airman@xx.xx.xx.xx:.
 ```
 
 Replace the IP address with your Pi's actual address.
@@ -119,7 +119,7 @@ Replace the IP address with your Pi's actual address.
 
 ```bash
 # Connect via SSH
-ssh airman@192.168.1.150
+ssh airman@xx.xx.xx.xx
 
 # Extract files
 unzip airplayer-setup.zip
