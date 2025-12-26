@@ -20,12 +20,13 @@ Before you begin, ensure you have:
 - **Wired Ethernet connection** between your Pi and network
 - **Internet access** to download the Raspberry Pi Imager
 - **SSH key pair** (see [[Generating SSH Keys]] if you don't have one yet)
+- **Plain text editor** (Notepad++, VS Code, nano, gedit, or similar)
 
 ---
 
 ## Supported Hardware
 - **Primary platform:** Raspberry Pi 5  
-- **Also supported:** Raspberry Pi 4 (4 GB or better recommended)  
+- **Also supported:** Raspberry Pi 4 (4GB or better recommended)  
 
 Performance on Pi 5 is exceptional; Pi 4 runs perfectly but with slightly longer provisioning times.
 
@@ -43,6 +44,7 @@ You'll configure each in sequence.
 <img width="674" height="485" alt="RPi-Imager" src="https://github.com/user-attachments/assets/b7522382-2542-41a8-bd09-e5d60243eb8f" />
 
 ---
+
 ## Step 2 — Choose the Right Components
 
 ### Device
@@ -51,85 +53,323 @@ Select your hardware — **Raspberry Pi 5** (primary) or **Raspberry Pi 4**.
 <img width="579" height="398" alt="RPi-Device" src="https://github.com/user-attachments/assets/0c488eb5-ebbe-47ac-bba4-dd24f6d7dbb5" />
 
 ---
+
 ### Operating System
-Click **Choose OS** → scroll down and select **Raspberry Pi OS (other)** → then choose  
-**"Raspberry Pi OS Lite (64-bit)"**
+Click **Choose OS** → scroll down and select **Other general-purpose OS** → **Ubuntu** → **Ubuntu Server 24.04.1 LTS (64-bit)**
 
-The description under that option reads:  
-> *A port of Debian Trixie with no desktop environment (compatible with Raspberry Pi 3/4/400/5)*
-
-This is the **only** version that meets this project's design goals.
-
-**Why this specific OS:**
-- The full desktop builds use **Wayland**, which is incompatible with [Air Player](https://siminnovations.com/wiki/index.php/Air_Player_5.x_Desktop_Installation).  
-- "Lite (64-bit)" provides a clean, headless base with zero bloat and full compatibility with Pi 5 hardware.  
+**Why Ubuntu Server:**
+- Raspberry Pi OS desktop builds use **Wayland**, which is incompatible with [Air Player](https://siminnovations.com/wiki/index.php/Air_Player_5.x_Desktop_Installation).  
+- Ubuntu Server provides a clean, headless base with zero bloat and full compatibility with Pi 5 hardware.  
 - A smaller footprint means faster boot, fewer updates, and a smaller attack surface.
-
-<img width="580" height="398" alt="RPi-OS" src="https://github.com/user-attachments/assets/37ce55b5-a2d2-4fbf-8ef5-dd4d23760112" />
+- Industry-standard server platform with excellent long-term support.
 
 ---
+
 ### Storage
 Click **Choose Storage** and select your SD card.  
 **Confirm you have the correct device** as imaging will erase it completely.
 
 ---
 
-## Step 3 — Edit Settings (Critical)
+## Step 3 — Start Writing (Skip Customization)
 
-Before writing, click **EDIT SETTINGS**.  
-This is where you define identity, credentials, and access.
+After selecting Device, OS, and Storage, you'll be prompted to apply OS customization settings:
 
 <img width="528" height="167" alt="RPi-Edit" src="https://github.com/user-attachments/assets/9c6e8afb-041f-4c9c-83d4-97b15ad1fdcd" />
 
-### General Tab
-| Setting | Action | Reason |
-|----------|---------|--------|
-| **Hostname** | e.g. `instruments` | Identifies the appliance on your network. Choose something memorable and descriptive. |
-| **Username & Password** | e.g. `airman` + strong password | Used for initial provisioning. SSH keys will handle access after first boot. |
-| **Configure wireless LAN** | **Uncheck** | Wireless adds latency and jitter. Wired Ethernet provides consistent performance. |
-| **Set locale settings** | **Check and configure** | Select your keyboard layout and timezone. The appliance syncs time automatically using this information. |
+**Click "NO"** to proceed without customization.
 
-<img width="549" height="673" alt="RPi-General" src="https://github.com/user-attachments/assets/e8958ca7-767a-4115-83ae-88e7638cc624" />
-
-
-
-**Network Configuration:**  
-Connect both the Pi and your simulator PC to the same network switch for optimal latency. While a dedicated switch provides the best performance, any wired connection to your home network will work well.
-
-### Services Tab
-- **Enable SSH** ✅  
-- Select **"Allow public-key authentication only."**
-
-This configuration is critical for security. Public-key authentication prevents password brute-force attacks. Without it, your Pi will face thousands of automated login attempts daily from bots scanning the internet. A single misconfigured Pi can become a foothold for attackers on your entire network.
-
-**Paste your public SSH key** into the provided field.  
-If you don't yet have an SSH key pair, see [[Generating SSH Keys]]—it's a one-time setup that provides secure, password-free access to all your systems.
-
-<img width="546" height="668" alt="RPi-Services" src="https://github.com/user-attachments/assets/d9d7e4cf-029e-4d75-b05b-9e8b49671cf6" />
-
----
-
-### Options Tab
-- **Enable telemetry**: Your choice. This sends anonymous usage statistics to the Raspberry Pi Foundation.
-- All other settings can remain at defaults.
+**Why skip customization:**  
+Ubuntu Server uses cloud-init for configuration, which isn't compatible with the Raspberry Pi Imager's customization settings. We'll configure the system manually in the next step after imaging completes.
 
 ---
 
 ## Step 4 — Write the Image
-1. Click **Save** to store your settings.
-2. Click **Write** to begin imaging.
-3. Confirm the target device when prompted.
-4. Wait for the write and verification process to complete (typically 5-10 minutes).
-5. When the Imager reports success, **eject the card safely**.
-6. Remove the card and insert it into your Raspberry Pi.
+
+1. After clicking **NO**, you'll be asked to confirm the write operation
+2. Click **YES** to begin imaging
+3. Wait for the write and verification process to complete (typically 5-10 minutes)
+4. When the Imager reports success, **the card will be automatically ejected**
+
+**Important:** Do NOT remove the SD card from your computer yet! We need to edit a configuration file before first boot.
+
+---
+
+## Next Steps — Preparing the SD Card
+
+The SD card now has Ubuntu Server installed, but we need to configure it for headless SSH access before first boot.
+
+### Step A — Re-insert the SD Card
+
+After the Raspberry Pi Imager ejects the card:
+
+1. **Remove the SD card** from your computer
+2. **Re-insert the SD card** into the same card reader
+
+Your computer will mount the boot partition:
+
+**On Windows:**
+- A new drive letter will appear (e.g., `D:\` or `E:\`)
+- The volume will be named **system-boot** or **bootfs**
+- Open File Explorer to access it
+
+**On macOS:**
+- A volume called **system-boot** will mount
+- It will appear on your Desktop and in Finder's sidebar
+- Click to open it
+
+**On Linux:**
+- The partition will auto-mount to `/media/USERNAME/system-boot`
+- Open your file manager to access it
+
+---
+
+### Step B — Edit the user-data File
+
+In the boot partition, locate the file named **user-data** (no file extension).
+
+1. **Open user-data in a plain text editor:**
+   - **Windows:** Right-click → Open with → Notepad++ or VS Code
+   - **macOS:** Right-click → Open With → TextEdit (ensure Plain Text mode)
+   - **Linux:** Right-click → Open With → gedit, nano, or your preferred editor
+
+2. **Replace ALL contents** of the file with the pre-configured user-data from the Air Player Appliance repository
+
+3. **Add YOUR SSH public key** (Critical step!)
+
+   Find this section:
+   ```yaml
+   ssh_authorized_keys:
+     - ssh-ed25519 REPLACE_THIS_ENTIRE_LINE_WITH_YOUR_PUBLIC_KEY
+   ```
+
+   Replace that line with your SSH public key. **YAML formatting is strict:**
+   
+   **Format must be exactly:**
+   ```yaml
+   ssh_authorized_keys:
+         - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIYourKeyHere your_email@example.com
+         ↑     ↑       ↑
+         6     hyphen  Your complete public key
+       spaces  +space
+   ```
+
+   **Critical formatting rules:**
+   - Use **spaces**, NOT tabs
+   - **6 spaces** before the hyphen (-)
+   - **1 space** after the hyphen
+   - Your **complete public key** on a single line
+   - No line breaks in the key
+
+   **Getting your SSH public key:**
+   ```bash
+   # Linux/macOS:
+   cat ~/.ssh/id_ed25519.pub
+   
+   # Windows PowerShell:
+   cat ~/.ssh/id_ed25519.pub
+   ```
+   
+   Don't have an SSH key? See [[Generating SSH Keys]]
+
+4. **Optional: Customize for your region**
+
+   If you're not in the UK, you can change:
+   
+   **Keyboard:**
+   ```yaml
+   keyboard:
+     layout: gb    # Change to: us, de, fr, es, etc.
+   ```
+   
+   **Locale:**
+   ```yaml
+   locale: en_GB.UTF-8    # Change to: en_US.UTF-8, de_DE.UTF-8, etc.
+   ```
+   
+   **Timezone:**
+   ```yaml
+   timezone: Europe/London    # Change to: America/New_York, etc.
+   ```
+
+5. **Save the file** (keep the filename as `user-data`)
+
+---
+
+### Step C — Eject and Boot
+
+1. Close your text editor
+2. **Safely eject the SD card** from your computer:
+   - **Windows:** Right-click drive → Eject
+   - **macOS:** Drag volume to Trash or click Eject button
+   - **Linux:** Right-click volume → Unmount or Eject
+3. Remove the SD card
+4. Insert it into your Raspberry Pi
+5. Connect the Pi to your network via **wired Ethernet**
+6. Power on the Pi
+
+---
+
+## First Boot
+
+### What to Expect
+
+First boot takes approximately **90 seconds** while cloud-init configures the system:
+
+**What happens:**
+- Filesystem expansion (~10s)
+- Network configuration (~10s)
+- SSH service enabled (~10s)
+- User account created (~5s)
+- Configuration applied (~10s)
+- **System reboots automatically** (~30s)
+- Second boot (~15s)
+- **SSH ready!**
+
+**Progress indicators:**
+- Green LED blinks rapidly during setup
+- LED goes off briefly (automatic reboot)
+- LED comes back on
+- System is ready when LED activity slows
+
+**If you have a monitor connected:**
+After boot completes, the console will display:
+```
+My IP address is 192.168.x.x
+
+Ubuntu 24.04.1 LTS instruments tty1
+
+instruments login: _
+```
+
+You can use this IP address to connect via SSH. Note: There is no console password - you cannot login here.
+
+---
+
+## Connecting to Your Pi
+
+### Find the IP Address
+
+**Method 1: Monitor (If Connected)**
+If you have a monitor connected to the Pi, the IP address is displayed on the login screen:
+```
+My IP address is 192.168.x.x
+```
+Use this IP address to connect via SSH from your computer.
+
+**Method 2: Router DHCP table**
+1. Log into your router (usually 192.168.1.1 or 192.168.0.1)
+2. Look for "DHCP Clients" or "Connected Devices"
+3. Find device named **"instruments"** or **"ubuntu"**
+4. Note the IP address
+
+**Method 3: Network scan**
+```bash
+# Linux/macOS:
+sudo nmap -sn 192.168.1.0/24
+
+# Look for hostname "instruments" or Raspberry Pi MAC address
+```
+
+**Method 4: Check ARP table**
+```bash
+# Linux/macOS:
+arp -a | grep -i "b8:27:eb\|dc:a6:32\|e4:5f:01"
+
+# Windows:
+arp -a
+```
+
+---
+
+### Connect via SSH
+
+```bash
+ssh airman@192.168.1.150
+# Replace with your Pi's actual IP address
+```
+
+**First connection:**
+- Accept the host key (type `yes`)
+- You'll connect immediately via SSH key (no password!)
+
+**If connection fails:**
+- Wait another minute (system may still be booting)
+- Verify you added your SSH public key correctly
+- Check YAML formatting in user-data (6 spaces, hyphen, space, key)
+
+---
+
+## Troubleshooting
+
+### Cannot connect via SSH
+
+1. **Is the Pi on the network?**
+   ```bash
+   ping 192.168.1.150
+   ```
+
+2. **Did you format the SSH key correctly?**
+   - Re-insert SD card
+   - Check user-data file
+   - Verify: 6 spaces + hyphen + space + complete key on one line
+
+3. **Is the key correct?**
+   ```bash
+   ssh -v airman@192.168.1.150
+   # Verbose output helps debug
+   ```
+
+4. **YAML syntax error?**
+   - YAML is very strict about formatting
+   - Use spaces, NOT tabs
+   - One error breaks the entire file
+   - Try re-imaging and editing carefully
+
+---
+
+## Verify Setup
+
+After connecting, verify the system:
+
+```bash
+# Check hostname
+hostname
+# Should show: instruments
+
+# Check SSH is running
+systemctl status ssh
+# Should show: active (running)
+
+# Check cloud-init completed
+cloud-init status
+# Should show: status: done
+```
 
 ---
 
 ## Next Steps
 
-Your SD card is now ready. Insert it into your Raspberry Pi and power it on.
+Your SD card is now ready with Ubuntu Server configured for headless operation.
 
-→ **[[Appliance Installation]]** — Follow this guide for first boot and the automated provisioning process
+→ **[[Appliance Installation]]** — Follow this guide to run setup.sh and complete the automated provisioning
+
+---
+
+## Important Notes
+
+**Security:**
+- SSH key authentication ONLY (no password)
+- Account locked (no console access)
+- Secure by default
+
+**Warning:**  
+There is no console password. If you lose your SSH key or make a mistake in user-data, you'll need to re-image the SD card.
+
+**Before first boot:**
+- Double-check your SSH public key is in user-data
+- Verify YAML formatting is correct (6 spaces + hyphen + space + key)
+- Keep a backup of your private SSH key
 
 ---
 
