@@ -135,18 +135,10 @@ chmod +x setup.sh
 
 ## Step 5 – Run Configuration
 
-### For Remote Installation (Recommended)
+### For Remote or Console Installation
 
 ```bash
 # Run the setup script
-./setup.sh
-```
-
-### For Console Installation (Most Reliable)
-
-If you have a keyboard and monitor connected directly to the Pi, simply run:
-
-```bash
 ./setup.sh
 ```
 
