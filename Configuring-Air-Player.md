@@ -108,10 +108,10 @@ Transfer the package to your Pi using SCP:
 
 ```bash
 # For fresh installation, use the "My IP address" shown on the login screen after first boot
-scp airplayer-setup.zip airman@xx.xx.xx.xx:.
+scp airplayer-setup.zip airman@192.168.5.150:. #[REPLACE WITH YOUR IP ADDRESS]
 
 # For configuration updates, use your configured static IP
-scp airplayer-setup.zip airman@xx.xx.xx.xx:.
+scp airplayer-setup.zip airman@192.168.5.198:. #[REPLACE WITH YOUR IP ADDRESS]
 ```
 
 Replace the IP address with your Pi's actual address.
@@ -122,7 +122,7 @@ Replace the IP address with your Pi's actual address.
 
 ```bash
 # Connect via SSH
-ssh airman@xx.xx.xx.xx
+ssh airman@192.168.5.198 #[REPLACE WITH YOUR IP ADDRESS]
 
 # Extract files
 unzip airplayer-setup.zip
@@ -209,7 +209,7 @@ Press **Enter** to reboot.
 Reconnect via SSH using your static IP:
 
 ```bash
-ssh airman@192.168.5.198
+ssh airman@192.168.5.198 #[REPLACE WITH YOUR IP ADDRESS]
 ```
 
 Quick verification commands:
@@ -247,7 +247,7 @@ To update configuration on a running system **without reimaging:**
 
 ```bash
 # SSH to your appliance
-ssh airman@192.168.5.198
+ssh airman@192.168.5.198 #[REPLACE WITH YOUR IP ADDRESS]
 
 # Edit configuration
 nano setup.properties
@@ -279,10 +279,10 @@ To upgrade Air Player to a new version **without reimaging:**
 mv "Air Player 5.2 Home use.zip" AirPlayer.zip
 
 # Copy to your appliance (replaces old version)
-scp AirPlayer.zip airman@192.168.5.198:.
+scp AirPlayer.zip airman@192.168.5.198:. #[REPLACE WITH YOUR IP ADDRESS]
 
 # SSH to appliance
-ssh airman@192.168.5.198
+ssh airman@192.168.5.198 #[REPLACE WITH YOUR IP ADDRESS]
 
 # Run setup to extract new version
 ./setup.sh
@@ -308,7 +308,7 @@ See [[Setup Properties]] for complete configuration reference.
 **Network not ready?**
 - Wait 2-3 minutes for full boot
 - Verify Pi is connected via Ethernet
-- Try: `ping 192.168.5.198`
+- Try: `ping 192.168.5.198 #[REPLACE WITH YOUR IP ADDRESS]`
 
 ### Installation Failed or Stopped
 
