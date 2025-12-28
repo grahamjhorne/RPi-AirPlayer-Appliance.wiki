@@ -256,7 +256,7 @@ First boot takes approximately **90 seconds** while cloud-init configures the sy
 **If you have a monitor connected:**
 After boot completes, the console will display:
 ```
-My IP address is 192.168.x.x
+My IP address is xx.xx.xx.xx
 
 Raspberry Pi OS Lite
 
@@ -274,7 +274,7 @@ You can use this IP address to connect via SSH. **Note:** There is no console pa
 **Method 1: Monitor (If Connected)**
 The IP address is displayed on the login screen:
 ```
-My IP address is 192.168.x.x
+My IP address is xx.xx.xx.xx
 ```
 Use this IP address to connect via SSH from your computer.
 
@@ -306,7 +306,7 @@ arp -a
 ### Connect via SSH
 
 ```bash
-ssh airman@192.168.1.150
+ssh airman@192.168.1.133
 # Replace with your Pi's actual IP address
 ```
 
@@ -327,7 +327,7 @@ ssh airman@192.168.1.150
 
 1. **Is the Pi on the network?**
    ```bash
-   ping 192.168.1.150
+   ping 192.168.1.133
    ```
 
 2. **Did you format the SSH key correctly?**
@@ -337,7 +337,7 @@ ssh airman@192.168.1.150
 
 3. **Is the key correct?**
    ```bash
-   ssh -v airman@192.168.1.150
+   ssh -v airman@192.168.1.133
    # Verbose output helps debug
    ```
 
