@@ -85,7 +85,7 @@ After selecting Device, OS, and Storage, you'll be prompted to apply OS customiz
 **Click "NO"** to proceed without customization.
 
 **Why skip customization:**  
-Ubuntu Server uses cloud-init for configuration, which isn't compatible with the Raspberry Pi Imager's customization settings. We'll configure the system manually in the next step after imaging completes.
+Raspberry Pi OS Lite now uses **cloud-init** for configuration (like Ubuntu Server). The Raspberry Pi Imager's customization settings don't work correctly with cloud-init. We'll configure the system manually using a cloud-init user-data file in the next step.
 
 ---
 
