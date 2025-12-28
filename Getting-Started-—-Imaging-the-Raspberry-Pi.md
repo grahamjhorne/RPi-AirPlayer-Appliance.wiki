@@ -368,11 +368,11 @@ cloud-init status
 
 ---
 
-## Next Steps
+# Next Steps
 
-Your SD card is now ready with Ubuntu Server configured for headless operation.
+Your SD card is now ready with Raspberry Pi OS Lite configured for headless operation via cloud-init.
 
-→ **[[Appliance Installation]]** — Follow this guide to run setup.sh and complete the automated provisioning
+→ **[[Configuring Air Player]]** — Follow this guide to run setup.sh and complete the automated provisioning
 
 ---
 
@@ -380,16 +380,26 @@ Your SD card is now ready with Ubuntu Server configured for headless operation.
 
 **Security:**
 - SSH key authentication ONLY (no password)
-- Account locked (no console access)
+- Account locked (no console access by design)
 - Secure by default
 
 **Warning:**  
-There is no console password. If you lose your SSH key or make a mistake in user-data, you'll need to re-image the SD card.
+There is no console password in the provided user-data file. If you lose your SSH key or make a mistake in user-data, you'll need to re-image the SD card.
 
 **Before first boot:**
 - Double-check your SSH public key is in user-data
 - Verify YAML formatting is correct (6 spaces + hyphen + space + key)
 - Keep a backup of your private SSH key
+- Save a copy of your working user-data file
+
+**Cloud-init Configuration:**
+The provided user-data file from the repository is pre-configured with:
+- Hostname: `instruments`
+- Username: `airman`
+- UK keyboard and locale (customizable)
+- SSH key-only authentication
+- Console login disabled (security)
+- Optimized for Air Player appliance
 
 ---
 
