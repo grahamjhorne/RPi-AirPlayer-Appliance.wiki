@@ -102,15 +102,29 @@ Raspberry Pi OS Lite now uses **cloud-init** for configuration (like Ubuntu Serv
 
 ## Next Steps — Preparing the SD Card
 
-The SD card now has Ubuntu Server installed, but we need to configure it for headless SSH access before first boot.
+The SD card now has Raspberry Pi OS installed, but we need to configure it for headless SSH access before first boot using cloud-init.
 
-### Step A — Re-insert the SD Card
+### Step A — Download the user-data Configuration File
+
+Download the pre-configured `user-data` file from the repository:
+
+**Direct download link:**
+[https://raw.githubusercontent.com/grahamjhorne/RPi-AirPlayer-Appliance/main/user-data](https://raw.githubusercontent.com/grahamjhorne/RPi-AirPlayer-Appliance/main/user-data)
+
+Or from the repository:
+1. Go to [https://github.com/grahamjhorne/RPi-AirPlayer-Appliance](https://github.com/grahamjhorne/RPi-AirPlayer-Appliance)
+2. Click on **user-data** file
+3. Click **Raw** button
+4. Save the file as `user-data` (no extension)
+
+---
+
+### Step B — Re-insert the SD Card
 
 After the Raspberry Pi Imager ejects the card:
 
 1. **Remove the SD card** from your computer
 2. **Re-insert the SD card** into the same card reader
-
 Your computer will mount the boot partition:
 
 **On Windows:**
