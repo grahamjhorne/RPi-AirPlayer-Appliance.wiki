@@ -75,14 +75,14 @@ mv "Air Player 5.0 Linux ARM-64.zip" AirPlayer.zip
 
 **Why rename?** The setup script always looks for `AirPlayer.zip`. This allows you to upgrade Air Player versions without editing setup.properties.
 
-Now create a zip file containing the three required files:
+Now create a zip file containing the required files:
 
 ```bash
 # On your computer
 cd /path/to/your/files
 
 # Create installation package
-zip airplayer-setup.zip setup.sh setup.properties AirPlayer.zip
+zip airplayer-setup.zip setup.sh setup.properties diagnostics.sh AirPlayer.zip
 
 # Verify contents
 unzip -l airplayer-setup.zip
@@ -92,9 +92,12 @@ You should see all three files:
 ```
   Length      Date    Name
 ---------  ---------- -----
-    31744  2024-11-23 setup.sh
-     1638  2024-11-23 setup.properties
- 12345678  2024-11-23 AirPlayer.zip
+    45370  2025-12-27 19:48   setup.sh
+     3942  2025-12-27 19:44   setup.properties
+    13889  2025-12-27 12:14   diagnostics.sh
+ 11403907  2025-12-24 13:08   AirPlayer.zip
+
+
 ```
 
 *Note: Your AirPlayer.zip file size will vary by version*
@@ -124,8 +127,8 @@ ssh airman@xx.xx.xx.xx
 # Extract files
 unzip airplayer-setup.zip
 
-# Make script executable
-chmod +x setup.sh
+# Make scripts executable
+chmod +x *.sh
 ```
 
 ---
