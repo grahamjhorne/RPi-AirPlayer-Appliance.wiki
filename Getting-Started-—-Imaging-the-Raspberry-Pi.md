@@ -54,14 +54,19 @@ Select your hardware — **Raspberry Pi 5** (primary) or **Raspberry Pi 4**.
 
 ---
 
-### Operating System
-Click **Choose OS** → scroll down and select **Other general-purpose OS** → **Ubuntu** → **Ubuntu Server 24.04.1 LTS (64-bit)**
 
-**Why Ubuntu Server:**
-- Raspberry Pi OS desktop builds use **Wayland**, which is incompatible with [Air Player](https://siminnovations.com/wiki/index.php/Air_Player_5.x_Desktop_Installation).  
-- Ubuntu Server provides a clean, headless base with zero bloat and full compatibility with Pi 5 hardware.  
-- A smaller footprint means faster boot, fewer updates, and a smaller attack surface.
-- Industry-standard server platform with excellent long-term support.
+### Operating System
+Click **Choose OS** → **Raspberry Pi OS (other)** → **Raspberry Pi OS Lite (64-bit)**
+
+**Why Raspberry Pi OS Lite:**
+- Raspberry Pi OS Lite uses **cloud-init** for configuration, which is compatible with our setup approach
+- **No desktop bloat** — Minimal installation, boots directly to console
+- **X11 compatible** — Works perfectly with Air Player (no Wayland conflicts)
+- Native **Pi 5 support** — Optimized kernel and drivers
+- **Official long-term support** — Maintained by Raspberry Pi Foundation
+- **Smaller footprint** — Faster boot, fewer updates, smaller attack surface
+
+**Important:** The base OS is Debian Trixie (testing), and Raspberry Pi OS has adopted cloud-init for system configuration.
 
 ---
 
