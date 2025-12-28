@@ -143,16 +143,18 @@ Your computer will mount the boot partition:
 
 ---
 
-### Step B — Edit the user-data File
+### Step C — Edit the user-data File
 
 In the boot partition, locate the file named **user-data** (no file extension).
 
-1. **Open user-data in a plain text editor:**
+1. **Replace the existing user-data file** with the one you downloaded from the repository
+
+   **OR**
+
+2. **Open user-data in a plain text editor:**
    - **Windows:** Right-click → Open with → Notepad++ or VS Code
    - **macOS:** Right-click → Open With → TextEdit (ensure Plain Text mode)
    - **Linux:** Right-click → Open With → gedit, nano, or your preferred editor
-
-2. **Replace ALL contents** of the file with the pre-configured user-data from the Air Player Appliance repository
 
 3. **Add YOUR SSH public key** (Critical step!)
 
@@ -167,10 +169,10 @@ In the boot partition, locate the file named **user-data** (no file extension).
    **Format must be exactly:**
    ```yaml
    ssh_authorized_keys:
-         - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIYourKeyHere your_email@example.com
-         ↑     ↑       ↑
-         6     hyphen  Your complete public key
-       spaces  +space
+     - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIYourKeyHere your_email@example.com
+     ↑     ↑       ↑
+     6   hyphen  Your complete public key
+   spaces +space
    ```
 
    **Critical formatting rules:**
@@ -229,7 +231,7 @@ In the boot partition, locate the file named **user-data** (no file extension).
 
 ---
 
-## First Boot
+# First Boot
 
 ### What to Expect
 
@@ -240,7 +242,7 @@ First boot takes approximately **90 seconds** while cloud-init configures the sy
 - Network configuration (~10s)
 - SSH service enabled (~10s)
 - User account created (~5s)
-- Configuration applied (~10s)
+- Cloud-init configuration applied (~10s)
 - **System reboots automatically** (~30s)
 - Second boot (~15s)
 - **SSH ready!**
@@ -256,12 +258,12 @@ After boot completes, the console will display:
 ```
 My IP address is 192.168.x.x
 
-Ubuntu 24.04.1 LTS instruments tty1
+Raspberry Pi OS Lite
 
 instruments login: _
 ```
 
-You can use this IP address to connect via SSH. Note: There is no console password - you cannot login here.
+You can use this IP address to connect via SSH. **Note:** There is no console password configured in the provided user-data - you cannot login at the console. This is intentional for security.
 
 ---
 
@@ -270,7 +272,7 @@ You can use this IP address to connect via SSH. Note: There is no console passwo
 ### Find the IP Address
 
 **Method 1: Monitor (If Connected)**
-If you have a monitor connected to the Pi, the IP address is displayed on the login screen:
+The IP address is displayed on the login screen:
 ```
 My IP address is 192.168.x.x
 ```
@@ -279,7 +281,7 @@ Use this IP address to connect via SSH from your computer.
 **Method 2: Router DHCP table**
 1. Log into your router (usually 192.168.1.1 or 192.168.0.1)
 2. Look for "DHCP Clients" or "Connected Devices"
-3. Find device named **"instruments"** or **"ubuntu"**
+3. Find device named **"instruments"**
 4. Note the IP address
 
 **Method 3: Network scan**
@@ -293,7 +295,7 @@ sudo nmap -sn 192.168.1.0/24
 **Method 4: Check ARP table**
 ```bash
 # Linux/macOS:
-arp -a | grep -i "b8:27:eb\|dc:a6:32\|e4:5f:01"
+arp -a | grep -i "b8:27:eb\|dc:a6:32\|e4:5f:01\|d8:3a:dd\|2c:cf:67"
 
 # Windows:
 arp -a
