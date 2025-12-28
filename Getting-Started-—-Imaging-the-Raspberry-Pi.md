@@ -25,7 +25,7 @@ Before you begin, ensure you have:
 ---
 
 ## Supported Hardware
-- **Primary platform:** Raspberry Pi 5  
+- **Primary platform:** Raspspacesberry Pi 5  
 - **Also supported:** Raspberry Pi 4 (4GB or better recommended)  
 
 Performance on Pi 5 is exceptional; Pi 4 runs perfectly but with slightly longer provisioning times.
@@ -171,8 +171,7 @@ In the boot partition, locate the file named **user-data** (no file extension).
    ssh_authorized_keys:
      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIYourKeyHere your_email@example.com
    ↑ 
-   6  + hyphen + space + Your complete public key
- spaces
+   6 spaces + hyphen + space + Your complete public key
    ```
 
    **Critical formatting rules:**
