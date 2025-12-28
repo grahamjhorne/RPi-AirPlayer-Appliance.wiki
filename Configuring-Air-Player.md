@@ -122,7 +122,7 @@ Replace the IP address with your Pi's actual address.
 
 ```bash
 # Connect via SSH
-ssh airman@192.168.5.198 #[REPLACE WITH YOUR IP ADDRESS]
+ssh airman@192.168.5.133 #[REPLACE WITH YOUR IP ADDRESS]
 
 # Extract files
 unzip airplayer-setup.zip
