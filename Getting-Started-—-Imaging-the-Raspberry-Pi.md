@@ -170,9 +170,9 @@ In the boot partition, locate the file named **user-data** (no file extension).
    ```yaml
    ssh_authorized_keys:
      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIYourKeyHere your_email@example.com
-     ↑     ↑       ↑
-     6   hyphen  Your complete public key
-   spaces +space
+   ↑ 
+   6  + hyphen + space + Your complete public key
+ spaces
    ```
 
    **Critical formatting rules:**
