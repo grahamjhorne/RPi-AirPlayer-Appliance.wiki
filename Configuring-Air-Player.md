@@ -88,7 +88,7 @@ zip airplayer-setup.zip setup.sh setup.properties diagnostics.sh AirPlayer.zip
 unzip -l airplayer-setup.zip
 ```
 
-You should see all three files:
+You should see all required files:
 ```
   Length      Date    Name
 ---------  ---------- -----
